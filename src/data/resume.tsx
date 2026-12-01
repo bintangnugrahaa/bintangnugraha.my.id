@@ -123,8 +123,8 @@ export const DATA = {
         "Laboratory Assistant (Algorithms & Data Structures, Databases, Web Design)",
       logoUrl:
         "https://www.google.com/s2/favicons?domain=univpancasila.ac.id&sz=128",
-      start: "March 2024",
-      end: "February 2026",
+      start: "Mar 2024",
+      end: "Feb 2026",
       description:
         "Guided undergraduate students across three core courses: Databases (relational design, normalization, SQL with MySQL), Algorithms & Data Structures (C++), and Web Design (HTML5, CSS, JavaScript). Reviewed schemas, SQL queries, C++ implementations, and web projects, led hands-on debugging sessions, and collaborated with lecturers to prepare weekly lab materials, run practicums, and grade assessments.",
     },
@@ -136,8 +136,8 @@ export const DATA = {
       title: "Website Developer and Administrator",
       logoUrl:
         "https://www.google.com/s2/favicons?domain=maritimmuda.id&sz=128",
-      start: "January 2025",
-      end: "June 2025",
+      start: "Jan 2025",
+      end: "Jun 2025",
       description:
         "Built and improved responsive core features for the national organization website, increasing mobile visits by ~30%. Managed daily administration, database maintenance, backups, and 20+ national event announcements with >99% uptime. Resolved recurring bugs and optimized web assets to cut average page load times from ~5s to under 3s, reduce reported errors by ~40%, and launch campaign updates in 1–2 days.",
     },
@@ -148,8 +148,8 @@ export const DATA = {
       location: "Depok, West Java, Indonesia",
       title: "IT Support",
       logoUrl: "https://www.google.com/s2/favicons?domain=depok.go.id&sz=128",
-      start: "July 2021",
-      end: "October 2021",
+      start: "Jul 2021",
+      end: "Oct 2021",
       description:
         "Diagnosed and resolved hardware, software, peripheral, and LAN/router connectivity issues for 10+ office staff. Led routine preventive maintenance, OS updates, and workstation tune-ups that cut overall system downtime by 40%, while assisting staff with daily office software and documenting recurring fixes.",
     },
@@ -261,7 +261,7 @@ export const DATA = {
     },
     {
       title: "System Analyst Certification",
-      dates: "October 2026 - October 2029",
+      dates: "Oct 2026 - Oct 2029",
       location: "Badan Nasional Sertifikasi Profesi (BNSP)",
       description:
         "National professional competency certification in System Analysis issued by Badan Nasional Sertifikasi Profesi (BNSP).",
@@ -270,7 +270,7 @@ export const DATA = {
     },
     {
       title: "English Proficiency Test",
-      dates: "July 2026 - January 2027",
+      dates: "Jul 2026 - Jan 2027",
       location: "Lembaga Indonesia Amerika (LIA)",
       description:
         "English language proficiency certification issued by Lembaga Indonesia Amerika (LIA).",
@@ -279,7 +279,7 @@ export const DATA = {
     },
     {
       title: "Bangkit Academy",
-      dates: "September 2024 - January 2025",
+      dates: "Sept 2024 - Jan 2025",
       location: "Led by Google, GoTo, and Traveloka",
       description:
         "Completed intensive technology training program led by Google, GoTo, and Traveloka, focusing on technical engineering skills, soft skills, and an industry capstone project.",
