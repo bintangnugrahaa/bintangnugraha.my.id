@@ -5,7 +5,6 @@ export const CONFIG = {
   site: {
     url: "https://bintangnugraha.my.id",
     locale: "en_US",
-    twitterHandle: "",
   },
 
   // ---------------------------------------------------------------------------
@@ -24,13 +23,6 @@ export const CONFIG = {
     // Base font size as a percentage. 100 = browser default (16px).
     // 110 = 10% larger or 90 = 10% smaller, across all text, headings, and links simultaneously.
     baseFontSize: 115,
-  },
-
-  // ---------------------------------------------------------------------------
-  // Blog Settings
-  // ---------------------------------------------------------------------------
-  blog: {
-    postsPerPage: 10,
   },
 
   // ---------------------------------------------------------------------------

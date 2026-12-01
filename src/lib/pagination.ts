@@ -1,9 +1,9 @@
-export interface PaginationOptions {
+interface PaginationOptions {
   page: number;
   pageSize: number;
 }
 
-export interface PaginationResult<T> {
+interface PaginationResult<T> {
   items: T[];
   pagination: {
     page: number;
@@ -37,23 +37,6 @@ export function paginate<T>(
       hasNextPage: page < totalPages,
       hasPreviousPage: page > 1,
     },
-  };
-}
-
-export function getPaginationMeta(
-  totalItems: number,
-  options: PaginationOptions
-) {
-  const { page, pageSize } = options;
-  const totalPages = Math.ceil(totalItems / pageSize);
-
-  return {
-    page,
-    pageSize,
-    totalItems,
-    totalPages,
-    hasNextPage: page < totalPages,
-    hasPreviousPage: page > 1,
   };
 }
 
