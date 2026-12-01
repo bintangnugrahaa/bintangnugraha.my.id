@@ -1,28 +1,22 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules"
+  ],
   "compilerOptions": {
-    "module": "ES2020",
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "types": [
-      "astro/client"
-    ],
-    "moduleResolution": "bundler",
-    "esModuleInterop": true,
-    "baseUrl": ".",
     "paths": {
       "@/*": [
-        "src/*"
-      ],
-      "@components/*": [
-        "src/components/*"
+        "./src/*"
       ]
     },
     "jsx": "react-jsx",
-    "jsxImportSource": "react"
-  },
-  "include": [
-    "src/**/*",
-    "astro.config.ts"
-  ]
+    "jsxImportSource": "react",
+    "strictNullChecks": true,
+    "skipLibCheck": true
+  }
 }

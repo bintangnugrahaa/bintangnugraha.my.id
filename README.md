@@ -1,310 +1,217 @@
-# Muhammad Bintang Nugraha
-
 <div align="center">
 
-<img width="100%" alt="Muhammad Bintang Nugraha - Portfolio Preview" src="public/og.image.png" />
+# Muhammad Bintang Nugraha
 
-<br />
+**A modern, minimal Astro portfolio template** - built with Astro v6, React, Tailwind CSS v4, shadcn/ui, and MDX. Edit three files, deploy anywhere.
 
-[![Live Demo](https://img.shields.io/badge/Demo-bintangnugraha.my.id-8A2BE2?style=for-the-badge&logo=vercel&logoColor=white)](https://bintangnugraha.my.id/)
-[![CI Status](https://img.shields.io/github/actions/workflow/status/bintangnugrahaa/portfolio/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/bintangnugrahaa/portfolio/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![Node Version](https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Astro](https://img.shields.io/badge/Astro-v6-BC52EE?logo=astro&logoColor=white)](https://astro.build)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?logo=shadcnui&logoColor=white)](https://ui.shadcn.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-<p align="center">
-  A high-performance personal developer portfolio and interactive showcase built with <strong>Astro</strong>, <strong>React</strong>, <strong>Tailwind CSS</strong>, and <strong>Firebase Firestore</strong>.
-</p>
+[**Live Site**](https://bintangnugraha.my.id) · [Report Bug](https://github.com/bintangnugrahaa/portfolio/issues) · [Request Feature](https://github.com/bintangnugrahaa/portfolio/issues)
+
+![Muhammad Bintang Nugraha preview](./public/muhammad-bintang-nugraha-preview.png)
 
 </div>
 
----
+## Muhammad Bintang Nugraha
 
-## Table of Contents
+A developer portfolio template that doesn't make you hunt through twenty component files to change your name. Your entire portfolio - bio, work history, projects, skills, hackathons, social links - lives in a single typed data file. The components read from it. You never touch them.
 
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Architecture & Project Structure](#architecture--project-structure)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Environment Configuration](#environment-configuration)
-  - [Development & Build Scripts](#development--build-scripts)
-- [Usage & Customization](#usage--customization)
-  - [Adding New Showcase Projects](#adding-new-showcase-projects)
-  - [Configuring the Real-Time Like Counter](#configuring-the-real-time-like-counter)
-  - [Configuring the Contact Form](#configuring-the-contact-form)
-- [Configuration Reference](#configuration-reference)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License & Contact](#license--contact)
+**TL;DR: Edit three config files, deploy in minutes**
 
----
+## Features
 
-## Overview
+- **Astro v6** - static-first, ships zero JS by default
+- **Three-file customization** - edit your data, config, and posts; never touch components
+- **Homepage customization** - show/hide sections, control all of the homepage content, + lots more
+- **Tailwind CSS v4 + shadcn/ui** - modern, accessible UI primitives
+- **Light & dark mode** - automatic system detection, theme variables in one place
+- **MDX blog** - full MDX with components, syntax highlighting, code blocks
+- **SEO-ready** - meta tags, Open Graph images, sitemap, robots.txt
+- **Type-safe** - TypeScript throughout, including your resume data
+- **Variable fonts** - swap fonts in seconds via Fontsource
+- **Responsive design** - mobile-first, looks great everywhere
+- **Static-first output** - deployable to Vercel, Netlify, GitHub Pages, or any static host
 
-This repository contains the source code for the personal portfolio website of **Muhammad Bintang Nugraha**. The application utilizes Astro's Islands Architecture to deliver maximum delivery speeds via pre-rendered Static Site Generation (SSG), while seamlessly hydrating selective client-side islands powered by React for interactive Canvas animations and real-time state persistence.
+## Three files, one portfolio
 
----
+| File | Controls |
+| --- | --- |
+| `src/data/resume.tsx` | Your name, bio, work, education, projects, skills, hackathons, social links |
+| `src/data/config.ts` | Site URL, SEO, theme colors, font size |
+| `src/content/blog/*.mdx` | Blog posts |
 
-## Key Features
+## Stack
 
-- **⚡ Zero-JS Static Site Generation (SSG)**: Core pages and layouts are compiled directly into static HTML/CSS with minimal runtime footprint.
-- **🏝️ Astro Islands Hydration**: React components (`LetterGlitch`, `LikeButton`, `SkillsList`) hydrate selectively on the client side (`client:load`, `client:visible`).
-- **🎨 Custom Canvas Letter Glitch Simulation**: High-performance canvas-based matrix glitch background rendering configurable speeds and color palettes.
-- **❤️ Real-Time Firestore Counter**: Optimistic UI like button synchronized bi-directionally with Google Firebase Firestore and persisted locally across sessions.
-- **📱 Responsive & Accessible UI**: Dark-themed aesthetic styled with Tailwind CSS, supporting custom variable typography (`@fontsource-variable/montserrat`) and fluid scrollbar interactions.
-- **🔍 Comprehensive SEO & Metadata**: Includes OpenGraph tags, Twitter cards, canonical URLs, and structured Schema.org JSON-LD data for maximum discoverability.
-- **🚀 Automated CI Pipeline**: GitHub Actions workflow executing dependency verification, TypeScript type checking, and production builds on push/PR.
+- [Astro v6](https://astro.build) - static site generator
+- [React](https://react.dev) - interactive islands
+- [Tailwind CSS v4](https://tailwindcss.com) - styling
+- [shadcn/ui](https://ui.shadcn.com) - UI components
+- [pnpm](https://pnpm.io) - package manager
 
----
+## Quick start
 
-## Architecture & Project Structure
-
-The project adheres to the standard Astro file-based architecture, decoupling static presentation components from interactive React client islands:
-
-```text
-portfolio/
-├── .github/
-│   ├── workflows/          # GitHub Actions (CI build & type-check)
-│   ├── dependabot.yml      # Automated dependency update configuration
-│   └── FUNDING.yml         # Sponsor and funding metadata
-├── public/                 # Static assets served as-is (images, svgs, fonts, robots.txt)
-│   ├── fonts/              # Preloaded variable font assets
-│   ├── svg/                # Tech stack vector assets
-│   └── og.image.png        # Social card preview image
-├── src/
-│   ├── components/         # Pure Astro presentation components
-│   │   ├── contact.astro   # Contact section & Formspree AJAX handler
-│   │   ├── footer.astro    # Footer with social links & Spotify embed
-│   │   ├── home.astro      # Hero section with headline and action links
-│   │   ├── logoWall.astro  # Infinite CSS marquee for tech stacks
-│   │   ├── nav.astro       # Responsive desktop & mobile header navigation
-│   │   └── projects.astro  # Showcase card grid for deployed projects
-│   ├── layouts/
-│   │   └── Layout.astro    # Base HTML document, head meta tags, and global styles
-│   ├── pages/
-│   │   └── index.astro     # Root application entry point
-│   ├── React/              # Interactive client islands (React 19)
-│   │   ├── LetterGlitch.tsx # Interactive canvas glitch effect
-│   │   ├── LikeButton.tsx   # Real-time Firestore like counter button
-│   │   └── SkillsList.tsx   # Expandable skill set accordion
-│   ├── env.d.ts            # Ambient TypeScript definitions for Astro client
-│   └── firebase.ts         # Firebase SDK client initialization
-├── .env.example            # Template for environment variables
-├── astro.config.mjs        # Astro integration & Vite alias settings
-├── tailwind.config.mjs     # Tailwind CSS token configurations
-├── tsconfig.json           # TypeScript configuration
-└── package.json            # Project manifest, dependencies, and scripts
-```
-
----
-
-## Getting Started
-
-Follow these steps to set up the project locally for development and testing.
-
-### Prerequisites
-
-Ensure your development environment meets the following requirements:
-
-- **Node.js**: `v20.0.0` or higher (recommended: Node `v22.x LTS`)
-- **Package Manager**: [`pnpm`](https://pnpm.io/) `v11.x` (or `npm` `v10+` / `bun`)
-- **Git**: For version control management
-
-Verify versions on your system:
+**Prerequisites:** Node.js >= 22.12.0, pnpm
 
 ```bash
-node -v
-pnpm -v
-```
-
-### Installation
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/bintangnugrahaa/bintangnugraha.my.id.git
-   cd bintangnugraha.my.id
-   ```
-
-2. **Install project dependencies:**
-
-   ```bash
-   pnpm install
-   # Or alternatively:
-   # npm install
-   ```
-
-3. **Set up environment variables:**
-
-   ```bash
-   cp .env.example .env
-   ```
-
-> [!NOTE]
-> For local layout and styling verification, Firebase credentials can remain empty. Firebase credentials are only required if you wish to sync live likes with Firestore.
-
-### Environment Configuration
-
-Open `.env` in your editor and provide your Firebase configuration if testing the like counter:
-
-```bash
-PUBLIC_FIREBASE_API_KEY="AIzaSy..."
-PUBLIC_FIREBASE_AUTH_DOMAIN="your-app.firebaseapp.com"
-PUBLIC_FIREBASE_PROJECT_ID="your-app"
-PUBLIC_FIREBASE_STORAGE_BUCKET="your-app.appspot.com"
-PUBLIC_FIREBASE_MESSAGING_SENDER_ID="1234567890"
-PUBLIC_FIREBASE_APP_ID="1:1234567890:web:abcdef"
-```
-
-### Development & Build Scripts
-
-The following npm scripts are defined in `package.json`:
-
-| Command | Action | Description |
-| :--- | :--- | :--- |
-| `pnpm dev` | `astro dev` | Starts local dev server at `http://localhost:4321` with Hot Module Replacement (HMR). |
-| `pnpm build` | `astro check && astro build` | Runs TypeScript diagnostics via `@astrojs/check` and generates static production output in `dist/`. |
-| `pnpm preview` | `astro preview` | Locally serves the pre-built `dist/` directory to test production builds. |
-| `pnpm astro` | `astro` | Runs the Astro CLI directly for diagnosing routes or running sync. |
-
-To start the local development server:
-
-```bash
+git clone https://github.com/bintangnugrahaa/portfolio
+cd portfolio
+pnpm install
 pnpm dev
 ```
 
----
+Open <http://localhost:4321>.
 
-## Usage & Customization
+## Customizing your portfolio
 
-### Adding New Showcase Projects
+### 1. Personal info - `src/data/resume.tsx`
 
-Showcase items are managed in [`src/components/projects.astro`](src/components/projects.astro). Add a new object to the `projects` array:
+Edit the `DATA` object:
 
-```typescript
-interface Project {
-  title: string;
-  image: string;
-  link: string;
-  preview: string;
-  status: string;
+```ts
+export const DATA = {
+  name: "Your Name",
+  initials: "YN",
+  url: "https://yoursite.com",
+  location: "Your City",
+  description: "One-line bio shown in meta and hero",
+  summary: "Longer about section, supports markdown links",
+  avatarUrl: "/me.png",        // place image in public/
+  ogImage: "/og_image.webp",    // OG image for social sharing
+  skills: [...],
+  navbar: [...],
+  contact: { email, social },
+  work: [...],
+  education: [...],
+  projects: [...],
+  hackathons: [...],
 }
+```
 
-const projects: Project[] = [
-  // ... existing projects
-  {
-    title: "Project Alpha",
-    image: "/projects/alpha.png",
-    link: "https://github.com/bintangnugrahaa/project-alpha",
-    preview: "https://alpha.example.com",
-    status: "Deployed",
+Replace the placeholder logos in `public/` with your own.
+
+### 2. Site settings - `src/data/config.ts`
+
+```ts
+export const CONFIG = {
+  site: {
+    url: "https://yoursite.com",   // must match astro.config.mjs site
+    locale: "en_US",
+    twitterHandle: "@yourhandle",
   },
-];
-```
-
-Place corresponding preview images in the `public/` directory (e.g., `public/projects/alpha.png`).
-
-### Configuring the Real-Time Like Counter
-
-The like button uses Firebase Cloud Firestore. Ensure your Firestore database contains a document at:
-
-- **Collection:** `likes`
-- **Document ID:** `counter`
-- **Field:** `likes` (Number, default `0`)
-
-Rules snippet for public counter read/write:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /likes/counter {
-      allow read: if true;
-      allow update: if request.resource.data.likes == resource.data.likes + 1;
-    }
-  }
+  seo: {
+    titleTemplate: "%s | %n",      // %s = page title, %n = your name
+    twitterCard: "summary_large_image",
+    robots: "index, follow",
+  },
+  typography: {
+    baseFontSize: 100,             // 100 = default, 110 = 10% larger
+  },
+  theme: {
+    radius: "0.625rem",
+    light: { background, primary, ... },
+    dark:  { background, primary, ... },
+  },
 }
 ```
 
-### Configuring the Contact Form
+**Changing theme colors:** grab any theme from [ui.shadcn.com/themes](https://ui.shadcn.com/themes) or [tweakcn.com](https://tweakcn.com), copy the CSS variables, and paste them into the `light` / `dark` blocks (strip the `--` prefix, camelCase the property names e.g. `card-foreground` → `cardForeground`).
 
-The contact form in [`src/components/contact.astro`](src/components/contact.astro) uses [Formspree](https://formspree.io/):
+**Changing font size:** set `baseFontSize` to a percentage - `115` = 15% larger across all text, headings, and links at once.
 
-1. Register on Formspree and obtain your unique form endpoint.
-2. Update the `action` attribute in the `<form>` tag:
-   ```html
-   <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
-   ```
+### 3. Blog posts - `src/content/blog/`
 
+Create a `.mdx` file with this frontmatter:
+
+```mdx
+---
+title: "Your Post Title"
+publishedAt: "2025-01-01"
+summary: "One-line description shown in the post list."
+image: "https://..."   # optional cover image
 ---
 
-## Configuration Reference
+Your content here. Full MDX - components, code blocks, everything.
+```
 
-Astro requires the `PUBLIC_` prefix for any environment variable consumed by client-side browser code:
+## Changing fonts
 
-| Variable | Required | Description | Example |
-| :--- | :--- | :--- | :--- |
-| `PUBLIC_FIREBASE_API_KEY` | Optional | Web API key from Firebase project settings | `AIzaSyD-abc123...` |
-| `PUBLIC_FIREBASE_AUTH_DOMAIN` | Optional | Authentication domain for Firebase | `project-id.firebaseapp.com` |
-| `PUBLIC_FIREBASE_PROJECT_ID` | Optional | Unique Firebase project identifier | `portfolio-bintang` |
-| `PUBLIC_FIREBASE_STORAGE_BUCKET`| Optional | Cloud Storage bucket URL | `portfolio-bintang.appspot.com` |
-| `PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | Optional | Numeric sender ID for Cloud Messaging | `987654321098` |
-| `PUBLIC_FIREBASE_APP_ID` | Optional | Unique web application instance ID | `1:98765:web:abcd` |
+1. Find a variable font at [fontsource.org](https://fontsource.org) (filter by Variable)
+2. Install it: `pnpm add @fontsource-variable/<font-name>`
+3. In `src/styles/global.css`, swap the `@import` and `--font-sans` value:
 
----
+```css
+@import "@fontsource-variable/inter";
+--font-sans: 'Inter Variable', sans-serif;
+```
 
-## Roadmap
+You need both a sans and a mono font. The mono font (`--font-mono`) is used for code blocks. Not every sans font has a matching mono - common pairings:
 
-- [x] Responsive layout with mobile-first navigation drawer
-- [x] Interactive WebGL canvas matrix glitch background
-- [x] Real-time like counter with Firestore and local caching
-- [x] Continuous scrolling logo marquee for skills & technologies
-- [x] Automated CI validation pipeline via GitHub Actions
-- [ ] Blog / Articles section powered by Astro Content Collections
-- [ ] Light / Dark dynamic theme switcher with persistent token storage
-- [ ] Dynamic GitHub commit activity graph integration
-- [ ] Lighthouse score performance badge automation
+| Sans | Mono |
+| --- | --- |
+| `geist` | `geist-mono` |
+| `inter` | `jetbrains-mono` |
+| `plus-jakarta-sans` | `fira-code` |
 
----
+## Commands
+
+| Command | Action |
+| --- | --- |
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Start dev server at `localhost:4321` |
+| `pnpm build` | Build for production |
+| `pnpm preview` | Preview production build locally |
+
+## Deployment
+
+Configured for static output (`output: 'static'`). Run `pnpm build` and deploy the `dist/` folder to any static hosting provider.
+
+To use a server runtime (SSR), add an adapter in `astro.config.mjs` - see [Astro adapters](https://docs.astro.build/en/guides/deploy/).
+
+Muhammad Bintang Nugraha works with any Astro-supported deploy target: **Vercel**, **Netlify**, **GitHub Pages**, **Node**, or static hosting.
+
+## Project structure
+
+```
+src/
+├── content/blog/     # MDX blog posts
+├── data/
+│   ├── resume.tsx    # Your personal data
+│   └── config.ts     # Site settings & theme
+├── components/       # UI components (no need to edit)
+├── layouts/
+│   └── Layout.astro  # HTML shell, reads from config.ts
+├── pages/
+│   ├── index.astro
+│   └── blog/
+└── styles/
+    └── global.css    # Font imports & Tailwind base
+public/               # Static assets (images, favicon)
+```
 
 ## Contributing
 
-Contributions, issues, and feature requests are welcome. To ensure code quality and consistency across commits:
+Issues and PRs welcome. If you build something with Muhammad Bintang Nugraha, open an issue with a link - happy to feature it in a "Built with Muhammad Bintang Nugraha" section.
 
-1. **Fork the repository** on GitHub.
-2. **Create a feature branch:**
-   ```bash
-   git checkout -b feat/add-new-feature
-   ```
-3. **Commit your changes** following [Conventional Commits](https://www.conventionalcommits.org/):
-   ```bash
-   git commit -m "feat: add interactive project filter tag"
-   ```
-4. **Ensure clean build and type verification:**
-   ```bash
-   pnpm run build
-   ```
-5. **Push to the branch:**
-   ```bash
-   git push origin feat/add-new-feature
-   ```
-6. **Open a Pull Request** describing your additions or fixes.
+## Show your support
+
+If this template saved you time, please **star the repo** - it helps others find it.
+
+## Credits
+
+- [dillionverma/portfolio](https://github.com/dillionverma/portfolio) - the original, and AMAZING, Next.js portfolio this template is inspired by
+- [Astro](https://astro.build), [shadcn/ui](https://ui.shadcn.com), [Tailwind CSS](https://tailwindcss.com)
+
+## License
+
+[MIT](LICENSE) - free for personal and commercial use.
 
 ---
 
-## License & Contact
-
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for detailed terms.
-
-### Maintainer
-
-**Muhammad Bintang Nugraha**
-- **Website**: [bintangnugraha.my.id](https://bintangnugraha.my.id)
-- **GitHub**: [@bintangnugrahaa](https://github.com/bintangnugrahaa)
-- **LinkedIn**: [in/bintangnugraha](https://www.linkedin.com/in/bintangnugraha)
-- **Email**: [muhammadbintangnugraha18@gmail.com](mailto:muhammadbintangnugraha18@gmail.com)
-
 <div align="center">
-  <sub>Built with ❤️ using Astro & React. Designed with clean engineering standards.</sub>
+
+**Keywords:** astro portfolio template · astro portfolio theme · astro starter · personal website template · developer portfolio · resume website · astro shadcn template · tailwind portfolio · mdx blog template
+
 </div>
