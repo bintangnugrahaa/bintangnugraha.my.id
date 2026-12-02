@@ -176,12 +176,12 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "School Tuition (SPP) & Billing",
+      title: "School Tuition & Billing (SPP)",
       href: "https://spp.bintangnugraha.my.id",
       dates: "2026",
       active: true,
       description:
-        "Developed a responsive web-based school billing system featuring real-time financial dashboards, customizable invoice categories, and arrears tracking. Engineered an integrated cashier POS and automated reporting module for fast student lookup, cash payment processing, and revenue recapitulation.",
+        "Developed a responsive school billing system featuring real-time financial dashboards, customizable invoice categories, and arrears tracking. Engineered an integrated cashier POS and automated reporting module for fast student lookup, cash payment processing, and revenue recapitulation.",
       technologies: ["PHP", "Laravel", "MySQL", "JavaScript", "Tailwind CSS"],
       links: [
         {
@@ -199,7 +199,7 @@ export const DATA = {
       dates: "2026",
       active: true,
       description:
-        "Built a white-label school attendance platform supporting multi-modal scanning (USB RFID, QR Code, manual) and rate-limited WhatsApp Gateway parent notifications. Engineered automated attendance analytics for real-time discipline tracking, tardiness/absence rankings, and periodic class reporting.",
+        "Built a white-label school attendance platform supporting multi-modal scanning (USB RFID, QR Code, manual) and rate-limited WhatsApp Gateway parent notifications. Engineered automated attendance analytics for real-time discipline tracking, tardiness rankings, and periodic class reporting.",
       technologies: ["PHP", "Laravel", "MySQL", "JavaScript", "Tailwind CSS"],
       links: [
         {
@@ -212,12 +212,12 @@ export const DATA = {
       video: "",
     },
     {
-      title: "Computer-Based Test & Exam",
-      href: "http://cbt.bintangnugraha.my.id",
+      title: "Computer-Based Test (CBT)",
+      href: "https://cbt.bintangnugraha.my.id",
       dates: "2026",
       active: true,
       description:
-        "Built an end-to-end online examination platform featuring dynamic exam scheduling, question bank management, and secure token-based student access. Implemented live proctor monitoring, automated objective scoring, and dedicated manual essay grading workflows.",
+        "Created an end-to-end online examination platform featuring dynamic exam scheduling, question bank management, and secure token-based student access. Implemented live proctor monitoring, automated objective scoring, and dedicated manual essay grading workflows.",
       technologies: ["PHP", "Laravel", "MySQL", "JavaScript", "Tailwind CSS"],
       links: [
         {
@@ -232,10 +232,10 @@ export const DATA = {
     {
       title: "Studio Booking",
       href: "https://github.com/bintangnugrahaa/studio-booking",
-      dates: "Dec 2026",
+      dates: "2026",
       active: true,
       description:
-        "Self-service studio booking platform with real-time slot availability, instant Midtrans QRIS checkout, automated WhatsApp/email notifications, an admin panel, and double-booking prevention powered by Rust and PostgreSQL.",
+        "Architected a self-service studio booking platform featuring real-time slot availability, double-booking prevention, and a centralized admin panel. Integrated instant Midtrans QRIS checkout alongside automated WhatsApp and email notifications powered by Rust and PostgreSQL.",
       technologies: [
         "Rust",
         "Axum",

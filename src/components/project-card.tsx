@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { Badge } from "@/components/ui/badge";
+import { resolveTechnology, type TechnologyTag } from "@/lib/tech-icons";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
@@ -28,7 +29,7 @@ interface Props {
   href?: string;
   description: string;
   dates: string;
-  tags: readonly string[];
+  tags: readonly TechnologyTag[];
   image?: string;
   video?: string;
   links?: readonly {
@@ -122,15 +123,24 @@ export function ProjectCard({
         </div>
         {tags && tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-auto">
-            {tags.map((tag) => (
-              <Badge
-                key={tag}
-                className="text-[11px] font-medium border border-border h-6 w-fit px-2"
-                variant="outline"
-              >
-                {tag}
-              </Badge>
-            ))}
+            {tags.map((tag) => {
+              const { name, icon: Icon } = resolveTechnology(tag);
+              return (
+                <Badge
+                  key={name}
+                  className="text-[11px] font-medium border border-border h-6 w-fit px-2 gap-1.5"
+                  variant="outline"
+                >
+                  {Icon && (
+                    <Icon
+                      className="size-3.5 shrink-0 rounded-[2px] overflow-hidden object-contain"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{name}</span>
+                </Badge>
+              );
+            })}
           </div>
         )}
       </div>
