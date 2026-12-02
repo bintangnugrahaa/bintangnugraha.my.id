@@ -1,0 +1,232 @@
+---
+interface Props {
+  squareSize?: number;
+  gridGap?: number;
+  flickerChance?: number;
+  maxOpacity?: number;
+  className?: string;
+  style?: string;
+}
+
+const {
+  squareSize = 2,
+  gridGap = 2,
+  flickerChance = 0.3,
+  maxOpacity = 0.3,
+  className = "h-full w-full",
+  style = "",
+} = Astro.props;
+---
+
+<flickering-grid
+  class={`block h-full w-full ${className}`}
+  style={style}
+  data-square-size={squareSize}
+  data-grid-gap={gridGap}
+  data-flicker-chance={flickerChance}
+  data-max-opacity={maxOpacity}
+>
+  <canvas class="pointer-events-none block h-full w-full"></canvas>
+</flickering-grid>
+
+<script>
+  const ALPHA_STEPS = 8;
+  const TICK_INTERVAL_MS = 200;
+
+  function buildAlphas(maxOpacity: number): number[] {
+    const alphas: number[] = new Array(ALPHA_STEPS);
+    for (let i = 0; i < ALPHA_STEPS; i++) {
+      alphas[i] = ((i + 1) / ALPHA_STEPS) * maxOpacity;
+    }
+    return alphas;
+  }
+
+  function getFillColor(): string {
+    return document.documentElement.classList.contains("dark")
+      ? "#fafafa"
+      : "#171717";
+  }
+
+  class FlickeringGridElement extends HTMLElement {
+    private cleanup: (() => void) | null = null;
+
+    connectedCallback() {
+      const canvas = this.querySelector("canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const squareSize = Number(this.dataset.squareSize || 2);
+      const gridGap = Number(this.dataset.gridGap || 2);
+      const flickerChance = Number(this.dataset.flickerChance || 0.3);
+      const maxOpacity = Number(this.dataset.maxOpacity || 0.3);
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const step = squareSize + gridGap;
+      const alphas = buildAlphas(maxOpacity);
+      let cols = 0;
+      let rows = 0;
+      let dpr = 1;
+      let buckets = new Uint8Array(0);
+      let fillColor = getFillColor();
+      let isInView = false;
+      let hasDrawn = false;
+      let pendingWidth = 0;
+      let pendingHeight = 0;
+      let timerId = 0;
+      let idleId = 0;
+      let disposed = false;
+
+      const drawFull = () => {
+        if (cols <= 0 || rows <= 0) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = fillColor;
+        const sq = squareSize * dpr;
+        const st = step * dpr;
+        for (let i = 0; i < cols; i++) {
+          const x = i * st;
+          const colOffset = i * rows;
+          for (let j = 0; j < rows; j++) {
+            ctx.globalAlpha = alphas[buckets[colOffset + j]];
+            ctx.fillRect(x, j * st, sq, sq);
+          }
+        }
+        ctx.globalAlpha = 1;
+        hasDrawn = true;
+      };
+
+      const setupIfVisible = () => {
+        if (disposed || !isInView || pendingWidth <= 0 || pendingHeight <= 0) {
+          return;
+        }
+        dpr = 1;
+        canvas.width = pendingWidth;
+        canvas.height = pendingHeight;
+        cols = Math.floor(pendingWidth / step);
+        rows = Math.floor(pendingHeight / step);
+        buckets = new Uint8Array(cols * rows);
+        for (let k = 0; k < buckets.length; k++) {
+          buckets[k] = Math.floor(Math.random() * ALPHA_STEPS);
+        }
+        fillColor = getFillColor();
+        drawFull();
+      };
+
+      const tick = () => {
+        if (disposed || !isInView || prefersReducedMotion || !hasDrawn) return;
+        const total = cols * rows;
+        if (total <= 0) return;
+
+        const updates = Math.max(
+          1,
+          Math.round(total * flickerChance * (TICK_INTERVAL_MS / 1000))
+        );
+        const sq = squareSize * dpr;
+        const st = step * dpr;
+        ctx.fillStyle = fillColor;
+
+        for (let u = 0; u < updates; u++) {
+          const idx = Math.floor(Math.random() * total);
+          const next = Math.floor(Math.random() * ALPHA_STEPS);
+          if (next !== buckets[idx]) {
+            buckets[idx] = next;
+            const i = Math.floor(idx / rows);
+            const j = idx - i * rows;
+            const x = i * st;
+            const y = j * st;
+            ctx.clearRect(x, y, sq, sq);
+            ctx.globalAlpha = alphas[next];
+            ctx.fillRect(x, y, sq, sq);
+          }
+        }
+        ctx.globalAlpha = 1;
+      };
+
+      const start = () => {
+        if (disposed || !isInView) return;
+        if (!hasDrawn) {
+          setupIfVisible();
+        }
+        if (!prefersReducedMotion && !timerId) {
+          timerId = window.setInterval(tick, TICK_INTERVAL_MS);
+        }
+      };
+
+      const stop = () => {
+        if (timerId) {
+          window.clearInterval(timerId);
+          timerId = 0;
+        }
+      };
+
+      const scheduleStart = () => {
+        if (disposed || !isInView) return;
+        const run = () => {
+          idleId = globalThis.setTimeout(start, 250) as unknown as number;
+        };
+        if (document.readyState === "complete") {
+          run();
+        } else {
+          window.addEventListener("load", run, { once: true });
+        }
+      };
+
+      const ro = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        pendingWidth = Math.floor(entry.contentRect.width);
+        pendingHeight = Math.floor(entry.contentRect.height);
+        if (isInView && hasDrawn) {
+          setupIfVisible();
+        }
+      });
+      ro.observe(this);
+
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          isInView = entry.isIntersecting;
+          if (isInView) {
+            scheduleStart();
+          } else {
+            stop();
+          }
+        },
+        { threshold: 0 }
+      );
+      io.observe(canvas);
+
+      const mo = new MutationObserver(() => {
+        fillColor = getFillColor();
+        if (isInView && hasDrawn) {
+          drawFull();
+        }
+      });
+      mo.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+
+      this.cleanup = () => {
+        disposed = true;
+        stop();
+        if (idleId) {
+          globalThis.clearTimeout(idleId);
+        }
+        ro.disconnect();
+        io.disconnect();
+        mo.disconnect();
+      };
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+      this.cleanup = null;
+    }
+  }
+
+  if (!customElements.get("flickering-grid")) {
+    customElements.define("flickering-grid", FlickeringGridElement);
+  }
+</script>

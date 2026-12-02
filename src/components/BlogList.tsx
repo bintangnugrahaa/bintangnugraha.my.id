@@ -114,9 +114,14 @@ export default function BlogList({ posts, pageSize }: BlogListProps) {
                       Previous
                     </a>
                   ) : (
-                    <span className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg opacity-50 cursor-not-allowed">
+                    <button
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg bg-muted/40 text-foreground/70 cursor-not-allowed"
+                    >
                       Previous
-                    </span>
+                    </button>
                   )}
                   {pagination.hasNextPage ? (
                     <a
@@ -127,9 +132,14 @@ export default function BlogList({ posts, pageSize }: BlogListProps) {
                       Next
                     </a>
                   ) : (
-                    <span className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg opacity-50 cursor-not-allowed">
+                    <button
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg bg-muted/40 text-foreground/70 cursor-not-allowed"
+                    >
                       Next
-                    </span>
+                    </button>
                   )}
                 </div>
               </div>

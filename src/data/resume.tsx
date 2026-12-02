@@ -24,7 +24,7 @@ export const DATA = {
   name: "Muhammad Bintang Nugraha",
   initials: "MBN",
   url: "https://bintangnugraha.my.id",
-  location: "Bogor, West Java, Indonesia",
+  location: "Indonesia",
   locationLink: "https://www.google.com/maps/place/Bogor,+West+Java",
   description: "Informatics Engineering graduate & Full-Stack Web Developer.",
   summary:
@@ -60,7 +60,7 @@ export const DATA = {
       enabled: true,
       label: "Contact",
       heading: "Get in Touch",
-      text: "Open to opportunities in Software Engineering, Web Development, and IT-related roles. Feel free to reach out via LinkedIn or email directly.",
+      text: "Open to opportunities in Software Engineering, Web Development, and IT-related roles. Feel free to reach out via email directly.",
     },
   },
   skills: [

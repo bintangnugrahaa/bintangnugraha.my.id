@@ -1,0 +1,241 @@
+---
+import Markdown from "react-markdown";
+import { ArrowUpRight } from "lucide-react";
+import { DATA } from "@/data/resume";
+import BlurFade from "@/components/magicui/blur-fade";
+import BlurFadeText from "@/components/magicui/blur-fade-text";
+import WorkSection from "@/components/section/work-section.astro";
+import ProjectsSection from "@/components/section/projects-section";
+import HackathonsSection from "@/components/section/hackathons-section";
+import ContactSection from "@/components/section/contact-section.astro";
+
+const BLUR_FADE_DELAY = 0.04;
+
+const orderedSections = Object.entries(DATA.sections)
+  .filter(([, s]) => s.enabled)
+  .sort(([, a], [, b]) => a.order - b.order)
+  .map(([key]) => key);
+---
+
+<main class="min-h-dvh flex flex-col gap-14 relative">
+  <section id="hero">
+    <div class="mx-auto w-full max-w-2xl space-y-8">
+      <div class="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
+        <div class="gap-2 flex flex-col order-2 md:order-1">
+          <BlurFadeText
+            as="h1"
+            delay={BLUR_FADE_DELAY}
+            className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
+            yOffset={8}
+            text={`Hi, I'm ${DATA.name.split(" ")[1]}`}
+          />
+          <BlurFadeText
+            as="p"
+            className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
+            delay={BLUR_FADE_DELAY}
+            text={DATA.description}
+          />
+        </div>
+        <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
+          <div class="relative flex shrink-0 overflow-hidden size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted bg-muted">
+            <img
+              src={DATA.avatarUrl}
+              alt={DATA.name}
+              width="128"
+              height="128"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              class="aspect-square h-full w-full object-cover"
+            />
+          </div>
+        </BlurFade>
+      </div>
+    </div>
+  </section>
+
+  {
+    orderedSections.map((key) => {
+      if (key === "about") {
+        return (
+          <section id="about" aria-labelledby="about-heading">
+            <div class="flex min-h-0 flex-col gap-y-4">
+              <BlurFade delay={BLUR_FADE_DELAY * 3}>
+                <h2 id="about-heading" class="text-xl font-bold">
+                  {DATA.sections.about.heading}
+                </h2>
+              </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 4}>
+                <div class="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
+                  <Markdown>{DATA.summary}</Markdown>
+                </div>
+              </BlurFade>
+            </div>
+          </section>
+        );
+      }
+
+      if (key === "work") {
+        return (
+          <section id="work" aria-labelledby="work-heading">
+            <div class="flex min-h-0 flex-col gap-y-6">
+              <BlurFade delay={BLUR_FADE_DELAY * 5}>
+                <h2 id="work-heading" class="text-xl font-bold">
+                  {DATA.sections.work.heading}
+                </h2>
+              </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 6}>
+                <WorkSection />
+              </BlurFade>
+            </div>
+          </section>
+        );
+      }
+
+      if (key === "education") {
+        return (
+          <section id="education" aria-labelledby="education-heading">
+            <div class="flex min-h-0 flex-col gap-y-6">
+              <BlurFade delay={BLUR_FADE_DELAY * 7}>
+                <h2 id="education-heading" class="text-xl font-bold">
+                  {DATA.sections.education.heading}
+                </h2>
+              </BlurFade>
+              <div class="flex flex-col gap-8">
+                {DATA.education.map((education, index) => (
+                  <BlurFade delay={BLUR_FADE_DELAY * 8 + index * 0.05}>
+                    <a
+                      href={education.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex items-center gap-x-3 justify-between group"
+                    >
+                      <div class="flex items-center gap-x-3 flex-1 min-w-0">
+                        {education.logoUrl ? (
+                          <img
+                            src={education.logoUrl}
+                            alt={`${education.school} logo`}
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                            class="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
+                          />
+                        ) : (
+                          <div class="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+                        )}
+                        <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                          <h3 class="font-semibold leading-none flex items-center gap-2 text-base">
+                            {education.school}
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+                              aria-hidden="true"
+                            />
+                          </h3>
+                          <div class="font-sans text-sm text-muted-foreground">
+                            {education.degree}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
+                        <span>
+                          {education.start} - {education.end}
+                        </span>
+                      </div>
+                    </a>
+                  </BlurFade>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      if (key === "skills") {
+        return (
+          <section id="skills" aria-labelledby="skills-heading">
+            <div class="flex min-h-0 flex-col gap-y-4">
+              <BlurFade delay={BLUR_FADE_DELAY * 9}>
+                <h2 id="skills-heading" class="text-xl font-bold">
+                  {DATA.sections.skills.heading}
+                </h2>
+              </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 10}>
+                <div class="flex flex-wrap gap-2">
+                  {DATA.skills.map((skill) => {
+                    const SkillIcon = skill.icon;
+                    return (
+                      <div class="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
+                        {SkillIcon && (
+                          <SkillIcon
+                            className="size-4 rounded overflow-hidden object-contain"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span class="text-foreground text-sm font-medium">
+                          {skill.name}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </BlurFade>
+            </div>
+          </section>
+        );
+      }
+
+      if (key === "projects") {
+        return (
+          <div class="cv-auto">
+            <BlurFade delay={BLUR_FADE_DELAY * 11}>
+              <ProjectsSection />
+            </BlurFade>
+          </div>
+        );
+      }
+
+      if (key === "hackathons") {
+        return (
+          <div class="cv-auto">
+            <BlurFade delay={BLUR_FADE_DELAY * 13}>
+              <HackathonsSection />
+            </BlurFade>
+          </div>
+        );
+      }
+
+      if (key === "contact") {
+        return (
+          <section id="contact" aria-labelledby="contact-heading" class="cv-auto">
+            <BlurFade delay={BLUR_FADE_DELAY * 16}>
+              <ContactSection />
+            </BlurFade>
+          </section>
+        );
+      }
+
+      return null;
+    })
+  }
+
+  <footer class="pt-4 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+    <p>
+      © {new Date().getFullYear()} {DATA.name} · {DATA.location}
+    </p>
+    <nav aria-label="Footer navigation" class="flex items-center gap-4">
+      <a href="/blog/" class="hover:text-foreground transition-colors">
+        Blog
+      </a>
+      <a href="/rss.xml" class="hover:text-foreground transition-colors">
+        RSS
+      </a>
+      <a
+        href="/sitemap-index.xml"
+        class="hover:text-foreground transition-colors"
+      >
+        Sitemap
+      </a>
+    </nav>
+  </footer>
+</main>

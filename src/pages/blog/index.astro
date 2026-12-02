@@ -39,5 +39,7 @@ const schemaPosts = sortedPosts.map((post) => ({
   canonicalURL={`${CONFIG.site.url}/blog/`}
   jsonLd={buildBlogIndexJsonLd(schemaPosts)}
 >
-  <BlogList client:load posts={posts} pageSize={PAGE_SIZE} />
+  <main>
+    <BlogList client:idle posts={posts} pageSize={PAGE_SIZE} />
+  </main>
 </Layout>

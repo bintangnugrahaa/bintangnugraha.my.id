@@ -1,0 +1,132 @@
+---
+import { DATA } from "@/data/resume";
+import { Moon, Sun } from "lucide-react";
+
+const socialLinks = Object.entries(DATA.contact.social).filter(
+  ([, social]) => social.navbar
+);
+---
+
+<nav
+  aria-label="Primary dock navigation"
+  class="pointer-events-none fixed inset-x-0 bottom-4 z-30"
+>
+  <div
+    class="mx-auto w-max h-14 p-2 flex items-end justify-center overflow-visible rounded-full z-50 pointer-events-auto relative gap-2 border bg-card/90 backdrop-blur-3xl shadow-[0_0_10px_3px] shadow-primary/5"
+  >
+    {
+      DATA.navbar.map((item) => {
+        const isExternal = item.href.startsWith("http");
+        const href = item.href === "/blog" ? "/blog/" : item.href;
+        const NavIcon = item.icon;
+        return (
+          <div class="group/dock relative flex items-center justify-center">
+            <a
+              href={href}
+              aria-label={item.label}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              class="relative flex aspect-square size-10 hover:size-12 items-center justify-center shrink-0 rounded-2xl cursor-pointer bg-background text-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span class="flex size-5 items-center justify-center">
+                <NavIcon
+                  className="size-full rounded-sm overflow-hidden object-contain"
+                  aria-hidden="true"
+                />
+              </span>
+            </a>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl bg-primary text-primary-foreground px-3 py-1.5 text-xs font-medium opacity-0 translate-y-1 group-hover/dock:opacity-100 group-hover/dock:translate-y-0 transition-all duration-150 shadow-md"
+            >
+              {item.label}
+            </span>
+          </div>
+        );
+      })
+    }
+
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      class="shrink-0 h-2/3 m-auto w-px bg-border"
+    >
+    </div>
+
+    {
+      socialLinks.map(([name, social]) => {
+        const isExternal = social.url.startsWith("http");
+        const IconComponent = social.icon;
+        return (
+          <div class="group/dock relative flex items-center justify-center">
+            <a
+              href={social.url}
+              aria-label={social.name}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "me noopener noreferrer" : undefined}
+              class="relative flex aspect-square size-10 hover:size-12 items-center justify-center shrink-0 rounded-3xl cursor-pointer bg-background text-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span class="flex size-5 items-center justify-center">
+                <IconComponent
+                  className="size-full rounded-sm overflow-hidden object-contain"
+                  aria-hidden="true"
+                />
+              </span>
+            </a>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl bg-primary text-primary-foreground px-3 py-1.5 text-xs font-medium opacity-0 translate-y-1 group-hover/dock:opacity-100 group-hover/dock:translate-y-0 transition-all duration-150 shadow-md"
+            >
+              {name}
+            </span>
+          </div>
+        );
+      })
+    }
+
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      class="shrink-0 h-2/3 m-auto w-px bg-border"
+    >
+    </div>
+
+    <div class="group/dock relative flex items-center justify-center">
+      <button
+        type="button"
+        id="theme-toggle-btn"
+        aria-label="Toggle color theme"
+        class="relative flex aspect-square size-10 hover:size-12 items-center justify-center shrink-0 rounded-3xl cursor-pointer bg-background text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <span class="flex size-5 items-center justify-center">
+          <Sun className="size-4 block dark:hidden" aria-hidden="true" />
+          <Moon className="size-4 hidden dark:block" aria-hidden="true" />
+        </span>
+      </button>
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl bg-primary text-primary-foreground px-3 py-1.5 text-xs font-medium opacity-0 translate-y-1 group-hover/dock:opacity-100 group-hover/dock:translate-y-0 transition-all duration-150 shadow-md"
+      >
+        Theme
+      </span>
+    </div>
+  </div>
+</nav>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById("theme-toggle-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var root = document.documentElement;
+      var isDark = root.classList.contains("dark");
+      var next = isDark ? "light" : "dark";
+      root.classList.toggle("dark", next === "dark");
+      root.classList.toggle("light", next === "light");
+      root.style.colorScheme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch (_) {}
+    });
+  })();
+</script>
