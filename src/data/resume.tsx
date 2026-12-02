@@ -28,7 +28,7 @@ export const DATA = {
   locationLink: "https://www.google.com/maps/place/Bogor,+West+Java",
   description: "Informatics Engineering graduate & Full-Stack Web Developer.",
   summary:
-    "Informatics Engineering graduate from [Universitas Pancasila](/#education) with a strong focus on Software Engineering and Web Development. Experienced in building web applications using PHP, JavaScript, TypeScript, Python, Laravel, CodeIgniter, React.js, Next.js, Node.js, and Tailwind CSS, backed by MySQL, PostgreSQL, and RESTful APIs. Previously worked as a [Website Developer & Administrator at Maritim Muda Nusantara](/#work) and as a [Laboratory Assistant across three core courses](/#work), and earned [Best Team in the Bangkit Company Track Capstone Project](/#hackathons).",
+    "I'm **Muhammad Bintang Nugraha**, an Informatics Engineering graduate from [Universitas Pancasila](/#education) with a strong focus on Software Engineering and Web Development. Experienced in building web applications using PHP, JavaScript, TypeScript, Python, Laravel, CodeIgniter, React.js, Next.js, Node.js, and Tailwind CSS, backed by MySQL, PostgreSQL, and RESTful APIs. Previously worked as a [Website Developer at Maritim Muda Nusantara](/#work) and as a [Laboratory Assistant across three core courses](/#work), and earned [Best Team in the Bangkit Company Track Capstone Project](/#hackathons).",
   avatarUrl: "/picofme.webp",
   ogImage: "/og_image.webp",
   sections: {
@@ -133,7 +133,7 @@ export const DATA = {
       href: "https://maritimmuda.id",
       badges: ["On-site"],
       location: "East Jakarta, DKI Jakarta, Indonesia",
-      title: "Website Developer and Administrator",
+      title: "Website Developer",
       logoUrl:
         "https://www.google.com/s2/favicons?domain=maritimmuda.id&sz=128",
       start: "Jan 2025",
@@ -222,7 +222,7 @@ export const DATA = {
       links: [
         {
           type: "Website",
-          href: "http://cbt.bintangnugraha.my.id",
+          href: "https://cbt.bintangnugraha.my.id",
           icon: <Icons.globe className="size-3" />,
         },
       ],

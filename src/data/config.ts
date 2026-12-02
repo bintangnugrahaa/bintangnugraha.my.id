@@ -5,6 +5,7 @@ export const CONFIG = {
   site: {
     url: "https://bintangnugraha.my.id",
     locale: "en_US",
+    language: "en-US",
   },
 
   // ---------------------------------------------------------------------------
@@ -12,8 +13,21 @@ export const CONFIG = {
   // ---------------------------------------------------------------------------
   seo: {
     titleTemplate: "%s | %n", // %s = page title, %n = DATA.name
+    homeTitle:
+      "Muhammad Bintang Nugraha | Full-Stack Web Developer & Software Engineer",
+    homeDescription:
+      "Portfolio of Muhammad Bintang Nugraha, Informatics Engineering graduate & Full-Stack Web Developer in Indonesia specializing in TypeScript, React, Next.js, Laravel & MySQL.",
+    blogTitle: "Engineering Blog",
+    blogDescription:
+      "Technical articles and engineering notes on full-stack web development, Astro, TypeScript, React, REST APIs, and web performance by Muhammad Bintang Nugraha.",
     twitterCard: "summary_large_image" as const,
-    robots: "index, follow",
+    twitterHandle: "", // Optional: e.g. "@username"
+    robots:
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    googleSiteVerification: "", // Optional: Google Search Console verification token
+    ogImageWidth: 2110,
+    ogImageHeight: 684,
+    ogImageType: "image/webp",
   },
 
   // ---------------------------------------------------------------------------
