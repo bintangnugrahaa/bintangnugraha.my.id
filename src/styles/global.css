@@ -196,3 +196,31 @@
     @apply border-b-0;
   }
 }
+
+@keyframes blur-fade-in {
+  from {
+    opacity: 0.01;
+    filter: blur(6px);
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-blur-fade-in {
+  animation-name: blur-fade-in;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blur-fade-in {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}

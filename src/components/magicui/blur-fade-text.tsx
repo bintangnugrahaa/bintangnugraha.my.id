@@ -2,8 +2,11 @@ import { cn } from "@/lib/utils";
 import { motion, type Variants } from "motion/react";
 import { useMemo } from "react";
 
+type TextElement = "h1" | "h2" | "p" | "span" | "div";
+
 interface BlurFadeTextProps {
   text: string;
+  as?: TextElement;
   className?: string;
   variant?: {
     hidden: { y: number };
@@ -15,8 +18,10 @@ interface BlurFadeTextProps {
   yOffset?: number;
   animateByCharacter?: boolean;
 }
+
 const BlurFadeText = ({
   text,
+  as = "span",
   className,
   variant,
   duration = 0.4,
@@ -25,18 +30,14 @@ const BlurFadeText = ({
   yOffset = 8,
   animateByCharacter = false,
 }: BlurFadeTextProps) => {
-  const defaultVariants: Variants = {
-    hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
-    visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-  };
-  const combinedVariants = variant || defaultVariants;
   const characters = useMemo(() => Array.from(text), [text]);
 
   if (animateByCharacter) {
+    const Wrapper = as;
     return (
-      <div className="flex">
+      <Wrapper className="flex">
         {characters.map((char, i) => {
-          const charVariants: Variants = {
+          const charVariants: Variants = variant || {
             hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
             visible: { y: 0, opacity: 1, filter: "blur(0px)" },
           };
@@ -58,25 +59,22 @@ const BlurFadeText = ({
             </motion.span>
           );
         })}
-      </div>
+      </Wrapper>
     );
   }
 
+  const Tag = as;
   return (
     <div className="flex">
-      <motion.span
-        initial="hidden"
-        animate="visible"
-        variants={combinedVariants}
-        transition={{
-          duration,
-          delay,
-          ease: "easeOut",
+      <Tag
+        className={cn("inline-block animate-blur-fade-in", className)}
+        style={{
+          animationDelay: `${delay}s`,
+          animationDuration: `${duration}s`,
         }}
-        className={cn("inline-block", className)}
       >
         {text}
-      </motion.span>
+      </Tag>
     </div>
   );
 };

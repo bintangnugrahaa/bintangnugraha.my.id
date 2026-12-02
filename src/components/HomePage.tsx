@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
@@ -12,12 +12,38 @@ import { ArrowUpRight } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
+function HeroAvatar() {
+  const [imageError, setImageError] = useState(false);
+
+  return (
+    <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
+      {!imageError && DATA.avatarUrl ? (
+        <img
+          src={DATA.avatarUrl}
+          alt={DATA.name}
+          width={128}
+          height={128}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          onError={() => setImageError(true)}
+          className="aspect-square h-full w-full object-cover"
+        />
+      ) : (
+        <AvatarFallback>{DATA.initials}</AvatarFallback>
+      )}
+    </Avatar>
+  );
+}
+
 const sectionComponents: Record<string, React.ReactNode> = {
   about: (
-    <section id="about">
+    <section id="about" aria-labelledby="about-heading">
       <div className="flex min-h-0 flex-col gap-y-4">
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h2 className="text-xl font-bold">{DATA.sections.about.heading}</h2>
+          <h2 id="about-heading" className="text-xl font-bold">
+            {DATA.sections.about.heading}
+          </h2>
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
           <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
@@ -28,10 +54,12 @@ const sectionComponents: Record<string, React.ReactNode> = {
     </section>
   ),
   work: (
-    <section id="work">
+    <section id="work" aria-labelledby="work-heading">
       <div className="flex min-h-0 flex-col gap-y-6">
         <BlurFade delay={BLUR_FADE_DELAY * 5}>
-          <h2 className="text-xl font-bold">{DATA.sections.work.heading}</h2>
+          <h2 id="work-heading" className="text-xl font-bold">
+            {DATA.sections.work.heading}
+          </h2>
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 6}>
           <WorkSection />
@@ -40,10 +68,12 @@ const sectionComponents: Record<string, React.ReactNode> = {
     </section>
   ),
   education: (
-    <section id="education">
+    <section id="education" aria-labelledby="education-heading">
       <div className="flex min-h-0 flex-col gap-y-6">
         <BlurFade delay={BLUR_FADE_DELAY * 7}>
-          <h2 className="text-xl font-bold">{DATA.sections.education.heading}</h2>
+          <h2 id="education-heading" className="text-xl font-bold">
+            {DATA.sections.education.heading}
+          </h2>
         </BlurFade>
         <div className="flex flex-col gap-8">
           {DATA.education.map((education, index) => (
@@ -58,17 +88,21 @@ const sectionComponents: Record<string, React.ReactNode> = {
                   {education.logoUrl ? (
                     <img
                       src={education.logoUrl}
-                      alt={education.school}
+                      alt={`${education.school} logo`}
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      decoding="async"
                       className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
                     />
                   ) : (
                     <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
                   )}
                   <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                    <div className="font-semibold leading-none flex items-center gap-2">
+                    <h3 className="font-semibold leading-none flex items-center gap-2 text-base">
                       {education.school}
                       <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
-                    </div>
+                    </h3>
                     <div className="font-sans text-sm text-muted-foreground">{education.degree}</div>
                   </div>
                 </div>
@@ -83,16 +117,18 @@ const sectionComponents: Record<string, React.ReactNode> = {
     </section>
   ),
   skills: (
-    <section id="skills">
+    <section id="skills" aria-labelledby="skills-heading">
       <div className="flex min-h-0 flex-col gap-y-4">
         <BlurFade delay={BLUR_FADE_DELAY * 9}>
-          <h2 className="text-xl font-bold">{DATA.sections.skills.heading}</h2>
+          <h2 id="skills-heading" className="text-xl font-bold">
+            {DATA.sections.skills.heading}
+          </h2>
         </BlurFade>
         <div className="flex flex-wrap gap-2">
           {DATA.skills.map((skill, id) => (
             <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
               <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" />}
+                {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" aria-hidden="true" />}
                 <span className="text-foreground text-sm font-medium">{skill.name}</span>
               </div>
             </BlurFade>
@@ -102,21 +138,17 @@ const sectionComponents: Record<string, React.ReactNode> = {
     </section>
   ),
   projects: (
-    <section id="projects">
-      <BlurFade delay={BLUR_FADE_DELAY * 11}>
-        <ProjectsSection />
-      </BlurFade>
-    </section>
+    <BlurFade delay={BLUR_FADE_DELAY * 11}>
+      <ProjectsSection />
+    </BlurFade>
   ),
   hackathons: (
-    <section id="hackathons">
-      <BlurFade delay={BLUR_FADE_DELAY * 13}>
-        <HackathonsSection />
-      </BlurFade>
-    </section>
+    <BlurFade delay={BLUR_FADE_DELAY * 13}>
+      <HackathonsSection />
+    </BlurFade>
   ),
   contact: (
-    <section id="contact">
+    <section id="contact" aria-labelledby="contact-heading">
       <BlurFade delay={BLUR_FADE_DELAY * 16}>
         <ContactSection />
       </BlurFade>
@@ -137,22 +169,21 @@ export default function HomePage() {
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
             <div className="gap-2 flex flex-col order-2 md:order-1">
               <BlurFadeText
+                as="h1"
                 delay={BLUR_FADE_DELAY}
                 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
                 yOffset={8}
                 text={`Hi, I'm ${DATA.name.split(" ")[1]}`}
               />
               <BlurFadeText
+                as="p"
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
                 delay={BLUR_FADE_DELAY}
                 text={DATA.description}
               />
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
+              <HeroAvatar />
             </BlurFade>
           </div>
         </div>
@@ -162,6 +193,22 @@ export default function HomePage() {
           {sectionComponents[key]}
         </React.Fragment>
       ))}
+      <footer className="pt-4 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+        <p>
+          © {new Date().getFullYear()} {DATA.name} · {DATA.location}
+        </p>
+        <nav aria-label="Footer navigation" className="flex items-center gap-4">
+          <a href="/blog/" className="hover:text-foreground transition-colors">
+            Blog
+          </a>
+          <a href="/rss.xml" className="hover:text-foreground transition-colors">
+            RSS
+          </a>
+          <a href="/sitemap-index.xml" className="hover:text-foreground transition-colors">
+            Sitemap
+          </a>
+        </nav>
+      </footer>
     </main>
   );
 }

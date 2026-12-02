@@ -18,6 +18,10 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
+      width={1920}
+      height={1080}
+      loading="lazy"
+      decoding="async"
       className="w-full h-48 object-cover"
       onError={() => setImageError(true)}
     />

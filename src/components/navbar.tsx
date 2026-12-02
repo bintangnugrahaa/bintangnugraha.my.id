@@ -19,7 +19,8 @@ export default function Navbar() {
             <Tooltip key={item.href}>
               <TooltipTrigger asChild>
                 <a
-                  href={item.href}
+                  href={item.href === "/blog" ? "/blog/" : item.href}
+                  aria-label={item.label}
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener noreferrer" : undefined}
                 >
@@ -53,8 +54,9 @@ export default function Navbar() {
                 <TooltipTrigger asChild>
                   <a
                     href={social.url}
+                    aria-label={social.name}
                     target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    rel={isExternal ? "me noopener noreferrer" : undefined}
                   >
                     <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
                       <IconComponent className="size-full rounded-sm overflow-hidden object-contain" />

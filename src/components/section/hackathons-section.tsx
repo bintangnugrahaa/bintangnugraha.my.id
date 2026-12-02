@@ -1,7 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
+import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
 import { Timeline, TimelineItem, TimelineConnectItem } from "@/components/timeline";
+
+interface HackathonLink {
+  title: string;
+  href: string;
+  icon?: ReactNode;
+}
 
 export default function HackathonsSection() {
   return (
@@ -29,7 +36,11 @@ export default function HackathonsSection() {
                 {hackathon.image ? (
                   <img
                     src={hackathon.image}
-                    alt={hackathon.title}
+                    alt={`${hackathon.title} badge`}
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
                     className="size-10 bg-card z-10 shrink-0 overflow-hidden p-1 border rounded-full shadow ring-2 ring-border object-contain flex-none"
                   />
                 ) : (
@@ -53,7 +64,7 @@ export default function HackathonsSection() {
                 )}
                 {hackathon.links && hackathon.links.length > 0 && (
                   <div className="mt-1 flex flex-row flex-wrap items-start gap-2">
-                    {hackathon.links.map((link, idx) => (
+                    {(hackathon.links as readonly HackathonLink[]).map((link, idx) => (
                       <a
                         href={link.href}
                         key={idx}
