@@ -1,0 +1,24 @@
+{
+  "name": "Muhammad Bintang Nugraha",
+  "short_name": "Bintang Nugraha",
+  "description": "Portfolio and technical engineering blog of Muhammad Bintang Nugraha, Full-Stack Web Developer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

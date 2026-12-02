@@ -1,0 +1,7 @@
+# robots.txt for https://bintangnugraha.my.id
+User-agent: *
+Allow: /
+Disallow: /404
+Disallow: /404.html
+
+Sitemap: https://bintangnugraha.my.id/sitemap-index.xml

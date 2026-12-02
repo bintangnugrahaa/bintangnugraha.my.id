@@ -39,7 +39,7 @@ export default function BlogList({ posts, pageSize }: BlogListProps) {
 
   const handlePageChange = (e: MouseEvent<HTMLAnchorElement>, targetPage: number) => {
     e.preventDefault();
-    const nextUrl = targetPage <= 1 ? "/blog" : `/blog?page=${targetPage}`;
+    const nextUrl = targetPage <= 1 ? "/blog/" : `/blog/?page=${targetPage}`;
     window.history.pushState({}, "", nextUrl);
     setCurrentPage(targetPage);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -69,13 +69,13 @@ export default function BlogList({ posts, pageSize }: BlogListProps) {
                   <BlurFade delay={BLUR_FADE_DELAY * 3 + id * 0.05} key={post.id}>
                     <a
                       className="flex items-start gap-x-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      href={`/blog/${post.id}`}
+                      href={`/blog/${post.id}/`}
                     >
                       <span className="text-xs font-mono tabular-nums font-medium mt-[5px]">
                         {String(indexNumber).padStart(2, "0")}.
                       </span>
                       <div className="flex flex-col gap-y-2 flex-1">
-                        <p className="tracking-tight text-lg font-medium">
+                        <h2 className="tracking-tight text-lg font-medium">
                           <span className="group-hover:text-foreground transition-colors">
                             {post.title}
                             <ChevronRight
@@ -83,10 +83,13 @@ export default function BlogList({ posts, pageSize }: BlogListProps) {
                               aria-hidden
                             />
                           </span>
-                        </p>
-                        <p className="text-xs text-muted-foreground">
+                        </h2>
+                        <time
+                          dateTime={post.publishedAt}
+                          className="text-xs text-muted-foreground"
+                        >
                           {post.publishedAt}
-                        </p>
+                        </time>
                       </div>
                     </a>
                   </BlurFade>
@@ -104,7 +107,7 @@ export default function BlogList({ posts, pageSize }: BlogListProps) {
                 <div className="flex gap-2 sm:justify-end">
                   {pagination.hasPreviousPage ? (
                     <a
-                      href={pagination.page - 1 <= 1 ? "/blog" : `/blog?page=${pagination.page - 1}`}
+                      href={pagination.page - 1 <= 1 ? "/blog/" : `/blog/?page=${pagination.page - 1}`}
                       onClick={(e) => handlePageChange(e, pagination.page - 1)}
                       className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
@@ -117,7 +120,7 @@ export default function BlogList({ posts, pageSize }: BlogListProps) {
                   )}
                   {pagination.hasNextPage ? (
                     <a
-                      href={`/blog?page=${pagination.page + 1}`}
+                      href={`/blog/?page=${pagination.page + 1}`}
                       onClick={(e) => handlePageChange(e, pagination.page + 1)}
                       className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >

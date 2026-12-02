@@ -1,27 +1,43 @@
 ---
+export const prerender = true;
 import Layout from "@/layouts/Layout.astro";
 import BlogList from "@/components/BlogList";
 import { getCollection } from "astro:content";
+import { CONFIG } from "@/data/config";
+import { buildBlogIndexJsonLd } from "@/lib/seo";
 
 const PAGE_SIZE = 5;
 
-const allPosts = await getCollection("blog");
-const sortedPosts = [...allPosts].sort((a, b) => {
-  if (new Date(a.data.publishedAt) > new Date(b.data.publishedAt)) return -1;
-  return 1;
-});
+const allPosts = (await getCollection("blog")).filter(
+  (post) => !post.data.draft
+);
+const sortedPosts = [...allPosts].sort(
+  (a, b) =>
+    new Date(b.data.publishedAt).getTime() -
+    new Date(a.data.publishedAt).getTime()
+);
 
 const posts = sortedPosts.map((post) => ({
   id: post.id,
   title: post.data.title,
   publishedAt: post.data.publishedAt,
 }));
+
+const schemaPosts = sortedPosts.map((post) => ({
+  id: post.id,
+  title: post.data.title,
+  summary: post.data.summary,
+  publishedAt: post.data.publishedAt,
+  updatedAt: post.data.updatedAt,
+}));
 ---
 
-<Layout title="Blog" description="Thoughts on software development, life, and more.">
-  <BlogList
-    client:load
-    posts={posts}
-    pageSize={PAGE_SIZE}
-  />
+<Layout
+  title={CONFIG.seo.blogTitle}
+  description={CONFIG.seo.blogDescription}
+  ogType="website"
+  canonicalURL={`${CONFIG.site.url}/blog/`}
+  jsonLd={buildBlogIndexJsonLd(schemaPosts)}
+>
+  <BlogList client:load posts={posts} pageSize={PAGE_SIZE} />
 </Layout>

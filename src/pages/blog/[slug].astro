@@ -3,16 +3,25 @@ export const prerender = true;
 import Layout from "@/layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
 import { DATA } from "@/data/resume";
+import { CONFIG } from "@/data/config";
 import { formatDate } from "@/lib/utils";
+import {
+  buildBlogPostJsonLd,
+  estimateReadingTime,
+  normalizeCanonicalUrl,
+} from "@/lib/seo";
 import { mdxComponents } from "@/mdx-components";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
-  const sortedPosts = [...posts].sort((a, b) => {
-    if (new Date(a.data.publishedAt) > new Date(b.data.publishedAt)) return -1;
-    return 1;
-  });
+  const posts = (await getCollection("blog")).filter(
+    (post) => !post.data.draft
+  );
+  const sortedPosts = [...posts].sort(
+    (a, b) =>
+      new Date(b.data.publishedAt).getTime() -
+      new Date(a.data.publishedAt).getTime()
+  );
   return sortedPosts.map((post, index) => ({
     params: { slug: post.id },
     props: {
@@ -24,42 +33,47 @@ export async function getStaticPaths() {
 }
 
 const { post, previousPost, nextPost } = Astro.props;
-const { title, publishedAt, summary, image } = post.data;
+const { title, publishedAt, updatedAt, author, summary, image, tags } =
+  post.data;
 const slug = post.id;
 
 const { Content } = await render(post);
-
-const jsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: title,
-  datePublished: publishedAt,
-  dateModified: publishedAt,
-  description: summary,
-  image: image
-    ? image.startsWith("http")
-      ? image
-      : `${DATA.url}${image}`
-    : `${DATA.url}/og_image.webp`,
-  url: `${DATA.url}/blog/${slug}`,
-  author: {
-    "@type": "Person",
-    name: DATA.name,
-  },
-}).replace(/</g, "\\u003c");
+const { wordCount, minutes, isoDuration } = estimateReadingTime(post.body ?? "");
+const canonicalURL = normalizeCanonicalUrl(
+  `/blog/${slug}/`,
+  CONFIG.site.url
+);
+const jsonLd = buildBlogPostJsonLd({
+  slug,
+  title,
+  summary,
+  publishedAt,
+  updatedAt,
+  author,
+  image,
+  tags,
+  wordCount,
+  isoDuration,
+});
 ---
 
 <Layout
   title={title}
   description={summary}
   image={image}
-  canonicalURL={`${DATA.url}/blog/${slug}`}
+  imageAlt={title}
+  canonicalURL={canonicalURL}
+  ogType="article"
+  publishedTime={publishedAt}
+  modifiedTime={updatedAt ?? publishedAt}
+  author={author ?? DATA.name}
+  tags={tags}
+  jsonLd={jsonLd}
 >
   <section id="blog">
-    <script is:inline type="application/ld+json" set:html={jsonLd} />
     <div class="flex justify-start gap-4 items-center">
       <a
-        href="/blog"
+        href="/blog/"
         class="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-6 group"
         aria-label="Back to Blog"
       >
@@ -75,9 +89,11 @@ const jsonLd = JSON.stringify({
       >
         {title}
       </h1>
-      <p class="text-sm text-muted-foreground">
-        {formatDate(publishedAt)}
-      </p>
+      <div class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        <time datetime={publishedAt}>{formatDate(publishedAt)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{minutes} min read</span>
+      </div>
     </div>
     <div class="my-6 flex w-full items-center">
       <div
@@ -92,12 +108,12 @@ const jsonLd = JSON.stringify({
       <Content components={mdxComponents} />
     </article>
 
-    <nav class="mt-12 pt-8 max-w-2xl">
+    <nav aria-label="Blog post pagination" class="mt-12 pt-8 max-w-2xl">
       <div class="flex flex-col sm:flex-row justify-between gap-4">
         {
           previousPost ? (
             <a
-              href={`/blog/${previousPost.id}`}
+              href={`/blog/${previousPost.id}/`}
               class="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors"
             >
               <span class="flex items-center gap-1 text-xs text-muted-foreground">
@@ -116,7 +132,7 @@ const jsonLd = JSON.stringify({
         {
           nextPost ? (
             <a
-              href={`/blog/${nextPost.id}`}
+              href={`/blog/${nextPost.id}/`}
               class="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors text-right"
             >
               <span class="flex items-center justify-end gap-1 text-xs text-muted-foreground">
