@@ -28,7 +28,7 @@ export const DATA = {
   locationLink: "https://www.google.com/maps/place/Bogor,+West+Java",
   description: "Informatics Engineering graduate & Full-Stack Web Developer.",
   summary:
-    "I'm **Muhammad Bintang Nugraha**, an Informatics Engineering graduate from [Universitas Pancasila](/#education) with a strong focus on Software Engineering and Web Development. Experienced in building web applications using PHP, JavaScript, TypeScript, Python, Laravel, CodeIgniter, React.js, Next.js, Node.js, and Tailwind CSS, backed by MySQL, PostgreSQL, and RESTful APIs. Previously worked as a [Website Developer at Maritim Muda Nusantara](/#work) and as a [Laboratory Assistant across three core courses](/#work), and earned [Best Team in the Bangkit Company Track Capstone Project](/#hackathons).",
+    "I'm **Muhammad Bintang Nugraha**, an Informatics Engineering graduate from [Universitas Pancasila](/#education) with a strong focus on Software Engineering and Web Development. Experienced in building scalable web and mobile applications using TypeScript, React.js, Next.js, Flutter, and Tailwind CSS, powered by Node.js, Express.js, Laravel, ASP.NET, PostgreSQL, RESTful APIs, and Docker. Previously worked as a [Frontend Developer at SEAL](/#work) and as a [Website Developer at Maritim Muda Nusantara](/#work), and earned [Best Team in the Bangkit Company Track Capstone Project](/#hackathons).",
   avatarUrl: "/picofme.webp",
   ogImage: "/og_image.webp",
   sections: {
@@ -115,18 +115,16 @@ export const DATA = {
 
   work: [
     {
-      company: "Universitas Pancasila",
-      href: "https://univpancasila.ac.id",
-      badges: ["On-site / Hybrid"],
-      location: "South Jakarta, DKI Jakarta, Indonesia",
-      title:
-        "Laboratory Assistant (Algorithms & Data Structures, Databases, Web Design)",
-      logoUrl:
-        "https://www.google.com/s2/favicons?domain=univpancasila.ac.id&sz=128",
-      start: "Mar 2024",
-      end: "Feb 2026",
+      company: "SEAL",
+      href: "https://seal.or.id",
+      badges: ["Remote"],
+      location: "Malang, East Java, Indonesia",
+      title: "Frontend Developer",
+      logoUrl: "https://www.google.com/s2/favicons?domain=seal.or.id&sz=128",
+      start: "Jul 2025",
+      end: "Jan 2026",
       description:
-        "Guided undergraduate students across three core courses: Databases (relational design, normalization, SQL with MySQL), Algorithms & Data Structures (C++), and Web Design (HTML5, CSS, JavaScript). Reviewed schemas, SQL queries, C++ implementations, and web projects, led hands-on debugging sessions, and collaborated with lecturers to prepare weekly lab materials, run practicums, and grade assessments.",
+        "Engineered responsive web interfaces using HTML5, CSS3, JavaScript, and modern frontend frameworks across 3 viewport breakpoints under the Full Stack Digital Expertise program. Translated UI/UX wireframes into reusable components across 7 competency tracks and executed UI testing and debugging. Collaborated across product teams to deliver 100% of assigned milestones on schedule.",
     },
     {
       company: "Maritim Muda Nusantara",
@@ -163,15 +161,6 @@ export const DATA = {
         "https://www.google.com/s2/favicons?domain=univpancasila.ac.id&sz=128",
       start: "2022",
       end: "2026",
-    },
-    {
-      school: "SMK TI Dwiguna",
-      href: "https://smkdwiguna.sch.id",
-      degree: "Vocational High School, Software Engineering",
-      logoUrl:
-        "https://www.google.com/s2/favicons?domain=smkdwiguna.sch.id&sz=128",
-      start: "2019",
-      end: "2022",
     },
   ],
   projects: [
